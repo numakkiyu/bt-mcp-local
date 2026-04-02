@@ -1,0 +1,24 @@
+{
+  "name": "bt-mcp-local",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local MCP bridge for BaoTa Linux Panel deployments",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist releases .pack",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "smoke:initialize": "BT_MCP_GATEWAY_BASE_URL=http://127.0.0.1:19527 BT_MCP_KEY_ID=smoke BT_MCP_KEY_SECRET=smoke printf '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"smoke\",\"version\":\"0.0.0\"}}}\\n' | env BT_MCP_GATEWAY_BASE_URL=http://127.0.0.1:19527 BT_MCP_KEY_ID=smoke BT_MCP_KEY_SECRET=smoke node dist/index.js",
+    "package:all": "./build-packages.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

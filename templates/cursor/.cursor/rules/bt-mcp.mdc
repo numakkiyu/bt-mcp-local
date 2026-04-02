@@ -1,0 +1,9 @@
+---
+description: Route BT deployment tasks through bt-mcp-local and do not construct raw panel API calls directly.
+alwaysApply: true
+---
+
+- Execute site deployment in a fixed order: detect project, recommend stack, validate target, upload artifact, generate plan, execute release.
+- For production issues, read logs and deployment records first, then decide whether configuration changes or rollback are necessary.
+- Only read local files inside workspace roots.
+- Deletion, rollback, directory removal, and database deletion are high-risk actions and require explicit user confirmation.

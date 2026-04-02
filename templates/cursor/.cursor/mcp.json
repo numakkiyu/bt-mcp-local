@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "bt-mcp-local": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp/dist/index.js"],
+      "envFile": "${workspaceFolder}/mcp/.env"
+    }
+  }
+}
